@@ -1,0 +1,2658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Vamsi | Full-Stack Developer & UI/UX Designer | Fiverr Portfolio</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Professional portfolio of K Krishna Vamsi, a premium Full-Stack Web Developer & UI/UX Designer. Hire on Fiverr for Web Development, App Development, & AI Integrations.">
+    <meta name="keywords"
+        content="Krishna Vamsi, Web Developer, Web Application, UI/UX Design, AI Automation, App Developer, Fiverr, Freelancer, Portfolio, GSAP, Tailwind CSS">
+    <meta name="author" content="K Krishna Vamsi">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Krishna Vamsi | Premium Developer Portfolio">
+    <meta property="og:description"
+        content="Professional Full-Stack Web Developer helping startups and businesses build beautiful, fast, responsive, and scalable websites.">
+    <meta property="og:image" content="https://fiverr.com/favicon.ico">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0B0F19',
+                        'dark-hover': '#131A2E',
+                        primary: '#3b82f6',
+                        secondary: '#a855f7',
+                        accent: '#6366f1',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        heading: ['Sora', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- AOS Animation CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+    <!-- Embedded Custom Styles -->
+    <style>
+        /* ==========================================================================
+       K KRISHNA VAMSI - PORTFOLIO DESIGN SYSTEM & CUSTOM STYLES
+       ========================================================================== */
+
+        /* Import Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Sora:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            /* Color Tokens */
+            --bg-dark: #0B0F19;
+            --bg-dark-hover: #131A2E;
+            --color-primary: #3b82f6;
+            /* Blue */
+            --color-secondary: #a855f7;
+            /* Purple */
+            --color-accent: #6366f1;
+            /* Indigo */
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+
+            /* Glassmorphism Defaults */
+            --glass-bg: rgba(17, 24, 39, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-border-glow: rgba(99, 102, 241, 0.3);
+
+            /* Cursor Glow Coords */
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+
+        /* Base resets & behavior */
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Sora', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.2);
+            border-radius: 5px;
+            border: 2px solid var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.5);
+        }
+
+        /* Scroll Progress Bar */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            z-index: 100;
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Custom Mouse Cursor Glow Effect */
+        .cursor-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y),
+                    rgba(99, 102, 241, 0.06),
+                    transparent 80%);
+        }
+
+        /* Loader Screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+        }
+
+        /* Glowing Blurry Blobs */
+        .glowing-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: 0;
+            opacity: 0.45;
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        .blob-blue {
+            background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+            width: 400px;
+            height: 400px;
+            animation: float-blob-1 25s infinite alternate ease-in-out;
+        }
+
+        .blob-purple {
+            background: radial-gradient(circle, var(--color-secondary) 0%, transparent 70%);
+            width: 500px;
+            height: 500px;
+            animation: float-blob-2 30s infinite alternate ease-in-out;
+        }
+
+        .blob-indigo {
+            background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+            width: 350px;
+            height: 350px;
+            animation: float-blob-3 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes float-blob-1 {
+            0% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            50% {
+                transform: translate(120px, 80px) scale(1.1);
+            }
+
+            100% {
+                transform: translate(-60px, 140px) scale(0.95);
+            }
+        }
+
+        @keyframes float-blob-2 {
+            0% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            50% {
+                transform: translate(-100px, -120px) scale(0.85);
+            }
+
+            100% {
+                transform: translate(80px, 60px) scale(1.15);
+            }
+        }
+
+        @keyframes float-blob-3 {
+            0% {
+                transform: translate(0px, 0px) scale(1);
+            }
+
+            50% {
+                transform: translate(80px, -90px) scale(1.1);
+            }
+
+            100% {
+                transform: translate(-120px, 40px) scale(0.9);
+            }
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-panel-hover:hover {
+            border-color: var(--glass-border-glow);
+            box-shadow: 0 10px 40px -10px rgba(99, 102, 241, 0.2);
+            transform: translateY(-4px);
+        }
+
+        /* Floating Technology Icons */
+        .floating-tech-icon {
+            animation: hover-float 4s infinite ease-in-out;
+            filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.3));
+        }
+
+        @keyframes hover-float {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(3deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        /* Custom interactive grid background */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+
+        /* Border animation card */
+        .glowing-card {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glowing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(168, 85, 247, 0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            transition: padding 0.3s ease, background 0.3s ease;
+        }
+
+        .glowing-card:hover::before {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+        }
+
+        /* Typing cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+            color: var(--color-primary);
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* Contact input focus glow */
+        .custom-input {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .custom-input:focus {
+            border-color: var(--color-primary);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.25);
+            outline: none;
+            background: rgba(15, 23, 42, 0.85);
+        }
+
+        /* Custom Accordion FAQ styling */
+        .faq-trigger[aria-expanded="true"] .faq-icon {
+            transform: rotate(180deg);
+            color: var(--color-primary);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        /* Text glow */
+        .glow-text {
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* SVG Pattern styles for visual mockups */
+        .project-visual-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: #0f172a;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .project-visual-bg {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(99, 102, 241, 0.15) 1px, transparent 0);
+            background-size: 16px 16px;
+            opacity: 0.5;
+        }
+
+        .project-visual-glow {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, transparent 70%);
+            filter: blur(10px);
+        }
+    </style>
+</head>
+
+<body class="bg-dark text-gray-100 overflow-x-hidden selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Animated Loading Screen -->
+    <div id="loader">
+        <div class="relative flex flex-col items-center">
+            <!-- Glow Blob behind loader -->
+            <div class="absolute w-24 h-24 rounded-full bg-indigo-500/20 blur-xl animate-pulse"></div>
+
+            <!-- Premium CSS Spinner -->
+            <div
+                class="relative w-16 h-16 border-t-2 border-r-2 border-indigo-500 border-solid rounded-full animate-spin">
+                <div
+                    class="absolute inset-2 border-b-2 border-l-2 border-purple-500 border-solid rounded-full animate-spin reverse">
+                </div>
+            </div>
+
+            <h2
+                class="mt-6 text-xl font-semibold tracking-wider bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent uppercase font-heading animate-pulse">
+                Krishna Vamsi
+            </h2>
+            <p class="mt-2 text-xs text-gray-500 tracking-widest uppercase">Creating Digital Excellence</p>
+        </div>
+    </div>
+
+    <!-- Interactive Cursor Glow Effect -->
+    <div class="cursor-glow hidden md:block"></div>
+
+    <!-- Background Gradients & Blobs -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="glowing-blob blob-blue top-[10%] left-[-10%]"></div>
+        <div class="glowing-blob blob-purple top-[40%] right-[-15%]"></div>
+        <div class="glowing-blob blob-indigo bottom-[10%] left-[20%]"></div>
+    </div>
+
+    <!-- Background Floating Particles container -->
+    <div id="particles-js" class="fixed inset-0 z-0 pointer-events-none"></div>
+
+    <!-- Sticky Glassmorphism Header -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+            <!-- Brand Logo -->
+            <a href="#home" class="relative group flex items-center gap-2">
+                <div
+                    class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                    <span class="text-white font-bold font-heading text-sm">KV</span>
+                </div>
+                <span
+                    class="text-lg font-bold font-heading tracking-tight bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent group-hover:from-blue-400 group-hover:to-purple-400 transition-all duration-300">
+                    K Krishna Vamsi
+                </span>
+            </a>
+
+            <!-- Desktop Nav Menu -->
+            <nav
+                class="hidden lg:flex items-center gap-8 bg-gray-900/30 border border-white/5 rounded-full px-6 py-2 backdrop-blur-md">
+                <a href="#home" class="text-sm text-gray-300 hover:text-white transition-colors duration-200">Home</a>
+                <a href="#about" class="text-sm text-gray-300 hover:text-white transition-colors duration-200">About</a>
+                <a href="#services"
+                    class="text-sm text-gray-300 hover:text-white transition-colors duration-200">Services</a>
+                <a href="#projects"
+                    class="text-sm text-gray-300 hover:text-white transition-colors duration-200">Projects</a>
+                <a href="#tech" class="text-sm text-gray-300 hover:text-white transition-colors duration-200">Tech</a>
+                <a href="#why-me" class="text-sm text-gray-300 hover:text-white transition-colors duration-200">Why
+                    Me</a>
+                <a href="#process"
+                    class="text-sm text-gray-300 hover:text-white transition-colors duration-200">Process</a>
+                <a href="#faqs" class="text-sm text-gray-300 hover:text-white transition-colors duration-200">FAQs</a>
+                <a href="#contact"
+                    class="text-sm text-gray-300 hover:text-white transition-colors duration-200">Contact</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="hidden lg:flex items-center gap-4">
+                <a href="https://fiverr.com/" target="_blank" rel="noopener noreferrer"
+                    class="relative group overflow-hidden px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-green-500 to-emerald-600 shadow-md shadow-green-500/25 transition-all duration-300 hover:shadow-green-500/40 hover:-translate-y-0.5">
+                    <span class="relative z-10 flex items-center gap-1.5">
+                        <i class="fa-solid fa-bolt"></i> Hire On Fiverr
+                    </span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu"
+                class="lg:hidden flex items-center justify-center p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition-all duration-200">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu Panel -->
+        <div id="mobile-menu"
+            class="hidden absolute top-20 left-0 w-full bg-dark/95 border-b border-white/10 flex-col items-center py-6 gap-4 backdrop-blur-lg animate-fade-in lg:hidden">
+            <a href="#home" class="text-gray-300 hover:text-white text-base font-medium py-1">Home</a>
+            <a href="#about" class="text-gray-300 hover:text-white text-base font-medium py-1">About</a>
+            <a href="#services" class="text-gray-300 hover:text-white text-base font-medium py-1">Services</a>
+            <a href="#projects" class="text-gray-300 hover:text-white text-base font-medium py-1">Projects</a>
+            <a href="#tech" class="text-gray-300 hover:text-white text-base font-medium py-1">Tech Stack</a>
+            <a href="#why-me" class="text-gray-300 hover:text-white text-base font-medium py-1">Why Me</a>
+            <a href="#process" class="text-gray-300 hover:text-white text-base font-medium py-1">Process</a>
+            <a href="#faqs" class="text-gray-300 hover:text-white text-base font-medium py-1">FAQs</a>
+            <a href="#contact" class="text-gray-300 hover:text-white text-base font-medium py-1">Contact</a>
+            <a href="https://fiverr.com/" target="_blank" rel="noopener noreferrer"
+                class="mt-4 px-6 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-green-500 to-emerald-600 shadow-lg shadow-green-500/25 flex items-center gap-2">
+                <i class="fa-solid fa-bolt"></i> Hire on Fiverr
+            </a>
+        </div>
+    </header>
+
+    <!-- Content Wrapper -->
+    <main class="relative z-10 max-w-7xl mx-auto px-6 pt-28">
+
+        <!-- ==========================================
+       HOME / HERO SECTION
+       ========================================== -->
+        <section id="home"
+            class="min-h-[85vh] flex flex-col lg:flex-row items-center justify-between py-12 gap-12 border-b border-white/5">
+
+            <!-- Text / CTA Container -->
+            <div class="flex-1 text-center lg:text-left">
+                <!-- Floating Small Tagline -->
+                <span
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-6 animate-pulse hero-animate-sub">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> Available for Freelance Projects
+                </span>
+
+                <!-- Giant Typography Title -->
+                <h1
+                    class="hero-animate-title text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none mb-6">
+                    I Build <span class="gradient-text glow-text">Modern Websites</span> <br>That Grow Your Business.
+                </h1>
+
+                <!-- Typing Animation Subtitle -->
+                <div
+                    class="hero-animate-sub text-lg sm:text-xl text-gray-400 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                    Professional Web Developer helping startups, businesses, schools, clinics, and entrepreneurs build
+                    beautiful, fast, responsive, and scalable <span
+                        class="text-indigo-400 font-semibold typing-cursor typed-text">Websites</span>
+                </div>
+
+                <!-- Buttons Container -->
+                <div
+                    class="hero-animate-btns flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                    <!-- Fiverr Hire CTA -->
+                    <a href="https://fiverr.com/" target="_blank" rel="noopener noreferrer"
+                        class="w-full sm:w-auto px-8 py-4 rounded-full text-sm font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-green-500 to-emerald-600 shadow-xl shadow-green-500/30 transition-all duration-300 hover:shadow-green-500/55 hover:-translate-y-1 flex items-center justify-center gap-2 group">
+                        <i class="fa-solid fa-bolt text-green-200"></i> Hire Me on Fiverr
+                        <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+
+                    <!-- View Portfolio CTA -->
+                    <a href="#projects"
+                        class="w-full sm:w-auto px-8 py-4 rounded-full text-sm font-semibold uppercase tracking-wider text-gray-300 glass-panel hover:bg-white/10 border border-white/10 transition-all duration-300 hover:-translate-y-1 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-briefcase"></i> View Portfolio
+                    </a>
+                </div>
+            </div>
+
+            <!-- Animated Developer Workspace Illustration -->
+            <div
+                class="flex-1 hero-animate-visual w-full max-w-lg lg:max-w-none relative flex justify-center items-center">
+                <!-- Tech floating icon HTML5 -->
+                <div
+                    class="floating-tech-icon absolute top-[10%] left-[10%] z-10 w-12 h-12 rounded-xl bg-gray-900/60 border border-white/10 flex items-center justify-center text-orange-500 shadow-md">
+                    <i class="fa-brands fa-html5 text-xl"></i>
+                </div>
+                <!-- Tech floating icon React -->
+                <div class="floating-tech-icon absolute top-[5%] right-[15%] z-10 w-12 h-12 rounded-xl bg-gray-900/60 border border-white/10 flex items-center justify-center text-cyan-400 shadow-md"
+                    style="animation-delay: 1s;">
+                    <i class="fa-brands fa-react text-xl"></i>
+                </div>
+                <!-- Tech floating icon Node.js -->
+                <div class="floating-tech-icon absolute bottom-[25%] left-[5%] z-10 w-12 h-12 rounded-xl bg-gray-900/60 border border-white/10 flex items-center justify-center text-green-500 shadow-md"
+                    style="animation-delay: 2.2s;">
+                    <i class="fa-brands fa-node-js text-xl"></i>
+                </div>
+                <!-- Tech floating icon Figma -->
+                <div class="floating-tech-icon absolute bottom-[15%] right-[10%] z-10 w-12 h-12 rounded-xl bg-gray-900/60 border border-white/10 flex items-center justify-center text-pink-500 shadow-md"
+                    style="animation-delay: 1.5s;">
+                    <i class="fa-brands fa-figma text-xl"></i>
+                </div>
+
+                <!-- Central Vector Screen Mockup -->
+                <div
+                    class="w-full aspect-video rounded-2xl glass-panel relative p-4 flex flex-col justify-start shadow-2xl border-white/10">
+                    <!-- Window Header (Mac Style) -->
+                    <div class="flex items-center gap-1.5 pb-3 border-b border-white/5">
+                        <span class="w-3 h-3 rounded-full bg-red-500/60"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500/60"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500/60"></span>
+                        <span class="text-[10px] text-gray-500 font-mono ml-4 select-none">krishna-vamsi-portfolio
+                            ~/vamsi</span>
+                    </div>
+
+                    <!-- Code Workspace Simulation -->
+                    <div
+                        class="flex-1 font-mono text-xs text-indigo-300 p-2 overflow-hidden leading-relaxed mt-2 select-none">
+                        <span class="text-purple-400">const</span> developer = {<br>
+                        &nbsp;&nbsp;name: <span class="text-emerald-400">"K Krishna Vamsi"</span>,<br>
+                        &nbsp;&nbsp;role: <span class="text-emerald-400">"Full Stack Web Developer"</span>,<br>
+                        &nbsp;&nbsp;skills: [<span class="text-blue-400">"WebApps"</span>, <span
+                            class="text-blue-400">"UI/UX"</span>, <span class="text-blue-400">"AI"</span>],<br>
+                        &nbsp;&nbsp;passion: <span class="text-amber-400">"Turning ideas into digital
+                            products"</span>,<br>
+                        &nbsp;&nbsp;deliverySpeed: <span class="text-emerald-400">"100%"</span>,<br>
+                        };<br><br>
+                        <span class="text-gray-500">// Growing businesses through high-fidelity code</span><br>
+                        <span class="text-purple-400">function</span> <span
+                            class="text-blue-400">growBusiness</span>(client) {<br>
+                        &nbsp;&nbsp;return dev.buildScalableSite(client);<br>
+                        }
+                    </div>
+
+                    <!-- Code glowing graph -->
+                    <div
+                        class="absolute bottom-4 right-4 w-32 h-20 rounded-lg bg-indigo-950/40 border border-indigo-500/20 p-2 flex flex-col justify-between">
+                        <span class="text-[9px] text-indigo-300/80 font-semibold uppercase">Performance</span>
+                        <div class="flex items-end justify-between h-8 gap-1">
+                            <span class="w-2.5 h-[40%] bg-blue-500 rounded-sm"></span>
+                            <span class="w-2.5 h-[65%] bg-blue-400 rounded-sm"></span>
+                            <span class="w-2.5 h-[50%] bg-indigo-500 rounded-sm"></span>
+                            <span class="w-2.5 h-[85%] bg-purple-500 rounded-sm"></span>
+                            <span
+                                class="w-2.5 h-[100%] bg-gradient-to-t from-purple-500 to-indigo-400 rounded-sm"></span>
+                        </div>
+                        <span class="text-[8px] text-emerald-400 font-bold self-end"><i
+                                class="fa-solid fa-arrow-trend-up"></i> 99% SEO</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+       ABOUT ME SECTION
+       ========================================== -->
+        <section id="about" class="py-20 border-b border-white/5 scroll-mt-20" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-indigo-400 uppercase mb-2">My Background</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">About Me</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Interactive Card illustration -->
+                <div class="flex-1 w-full max-w-md lg:max-w-none">
+                    <div class="glass-panel glowing-card p-8 rounded-2xl relative border-white/5">
+                        <h3 class="text-xl font-bold mb-4 font-heading text-indigo-300">Design Meets Functionality</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            I balance premium modern design aesthetics with pixel-perfect coding standards to deliver
+                            products that look incredible and perform optimally. Every component is designed to elevate
+                            the user experience.
+                        </p>
+                        <!-- Feature Badge Grid -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div
+                                class="p-3 rounded-xl bg-gray-900/40 border border-white/5 hover:border-indigo-500/30 transition-all duration-300">
+                                <i class="fa-solid fa-palette text-blue-400 text-lg mb-2"></i>
+                                <h4 class="text-xs font-semibold text-white uppercase tracking-wider">Premium UI</h4>
+                                <p class="text-[10px] text-gray-500">Awwwards standard</p>
+                            </div>
+                            <div
+                                class="p-3 rounded-xl bg-gray-900/40 border border-white/5 hover:border-purple-500/30 transition-all duration-300">
+                                <i class="fa-solid fa-code text-purple-400 text-lg mb-2"></i>
+                                <h4 class="text-xs font-semibold text-white uppercase tracking-wider">Clean Code</h4>
+                                <p class="text-[10px] text-gray-500">Fast & scalable</p>
+                            </div>
+                            <div
+                                class="p-3 rounded-xl bg-gray-900/40 border border-white/5 hover:border-indigo-500/30 transition-all duration-300">
+                                <i class="fa-solid fa-bolt text-indigo-400 text-lg mb-2"></i>
+                                <h4 class="text-xs font-semibold text-white uppercase tracking-wider">High Speed</h4>
+                                <p class="text-[10px] text-gray-500">Optimized SEO</p>
+                            </div>
+                            <div
+                                class="p-3 rounded-xl bg-gray-900/40 border border-white/5 hover:border-emerald-500/30 transition-all duration-300">
+                                <i class="fa-solid fa-circle-check text-emerald-400 text-lg mb-2"></i>
+                                <h4 class="text-xs font-semibold text-white uppercase tracking-wider">Support</h4>
+                                <p class="text-[10px] text-gray-500">Always available</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description & Bullet Highlight -->
+                <div class="flex-[1.2]">
+                    <h3 class="text-2xl font-bold mb-4 font-heading text-white">
+                        Hello! I'm <span
+                            class="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Krishna
+                            Vamsi</span>
+                    </h3>
+                    <p class="text-gray-400 leading-relaxed mb-4">
+                        Hello! I'm Krishna Vamsi, a passionate Full Stack Web Developer and UI/UX Designer specializing
+                        in creating high-performance websites and web applications.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed mb-6">
+                        I focus on designing clean interfaces, writing efficient code, and delivering projects that help
+                        businesses increase their online presence. I love turning ideas into digital products that are
+                        fast, responsive, SEO-friendly, and user-focused.
+                    </p>
+
+                    <!-- Core Highlights List -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-8">
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="w-6 h-6 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xs shadow-md shadow-emerald-500/5">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                            <span class="text-sm font-semibold text-gray-300">✔ Professional Design</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="w-6 h-6 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xs shadow-md shadow-emerald-500/5">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                            <span class="text-sm font-semibold text-gray-300">✔ Clean Code</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="w-6 h-6 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xs shadow-md shadow-emerald-500/5">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                            <span class="text-sm font-semibold text-gray-300">✔ Fast Delivery</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="w-6 h-6 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xs shadow-md shadow-emerald-500/5">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                            <span class="text-sm font-semibold text-gray-300">✔ Unlimited Support</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span
+                                class="w-6 h-6 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xs shadow-md shadow-emerald-500/5">
+                                <i class="fa-solid fa-check"></i>
+                            </span>
+                            <span class="text-sm font-semibold text-gray-300">✔ Client Satisfaction</span>
+                        </div>
+                    </div>
+
+                    <!-- CTAs -->
+                    <div class="flex gap-4">
+                        <a href="#contact"
+                            class="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg shadow-indigo-500/20 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all duration-300">
+                            Get In Touch
+                        </a>
+                        <a href="https://fiverr.com/" target="_blank" rel="noopener noreferrer"
+                            class="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-gray-300 border border-white/10 hover:bg-white/5 transition-all duration-300">
+                            My Fiverr Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+       SERVICES SECTION
+       ========================================== -->
+        <section id="services" class="py-20 border-b border-white/5 scroll-mt-20" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-indigo-400 uppercase mb-2">Expertise</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Services Offered</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <!-- Service 1 -->
+                <div
+                    class="glass-panel glass-panel-hover p-6 rounded-2xl flex flex-col justify-between border-white/5 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-4 w-20 h-20 bg-blue-500/5 rounded-full blur-xl group-hover:bg-blue-500/10 transition-colors">
+                    </div>
+                    <div>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-laptop-code text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 font-heading">Website Development</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Professional business websites, landing pages, personal portfolios, blogs, and corporate
+                            websites.
+                        </p>
+                    </div>
+                    <a href="#contact"
+                        class="text-indigo-400 hover:text-indigo-300 font-semibold text-xs mt-6 flex items-center gap-1.5 group/link">
+                        Order Now <i
+                            class="fa-solid fa-chevron-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2 -->
+                <div
+                    class="glass-panel glass-panel-hover p-6 rounded-2xl flex flex-col justify-between border-white/5 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-4 w-20 h-20 bg-purple-500/5 rounded-full blur-xl group-hover:bg-purple-500/10 transition-colors">
+                    </div>
+                    <div>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-server text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 font-heading">Web Application</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Admin panels, dashboards, CRM/ERP systems, school/hospital management, inventory systems,
+                            and custom software.
+                        </p>
+                    </div>
+                    <a href="#contact"
+                        class="text-indigo-400 hover:text-indigo-300 font-semibold text-xs mt-6 flex items-center gap-1.5 group/link">
+                        Order Now <i
+                            class="fa-solid fa-chevron-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3 -->
+                <div
+                    class="glass-panel glass-panel-hover p-6 rounded-2xl flex flex-col justify-between border-white/5 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-4 w-20 h-20 bg-indigo-500/5 rounded-full blur-xl group-hover:bg-indigo-500/10 transition-colors">
+                    </div>
+                    <div>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-wand-magic-sparkles text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 font-heading">UI/UX Design</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Modern Figma designs with mobile-first responsive layouts, interactive prototyping, and
+                            design systems.
+                        </p>
+                    </div>
+                    <a href="#contact"
+                        class="text-indigo-400 hover:text-indigo-300 font-semibold text-xs mt-6 flex items-center gap-1.5 group/link">
+                        Order Now <i
+                            class="fa-solid fa-chevron-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4 -->
+                <div
+                    class="glass-panel glass-panel-hover p-6 rounded-2xl flex flex-col justify-between border-white/5 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-4 w-20 h-20 bg-pink-500/5 rounded-full blur-xl group-hover:bg-pink-500/10 transition-colors">
+                    </div>
+                    <div>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400 mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bullseye text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 font-heading">Landing Page Design</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            High-converting landing pages for startups, product launches, lead generation, and marketing
+                            campaigns.
+                        </p>
+                    </div>
+                    <a href="#contact"
+                        class="text-indigo-400 hover:text-indigo-300 font-semibold text-xs mt-6 flex items-center gap-1.5 group/link">
+                        Order Now <i
+                            class="fa-solid fa-chevron-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5 -->
+                <div
+                    class="glass-panel glass-panel-hover p-6 rounded-2xl flex flex-col justify-between border-white/5 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-4 w-20 h-20 bg-amber-500/5 rounded-full blur-xl group-hover:bg-amber-500/10 transition-colors">
+                    </div>
+                    <div>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-rotate text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 font-heading">Website Redesign</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Transform outdated layouts into modern, high-performance, mobile-responsive professional web
+                            interfaces.
+                        </p>
+                    </div>
+                    <a href="#contact"
+                        class="text-indigo-400 hover:text-indigo-300 font-semibold text-xs mt-6 flex items-center gap-1.5 group/link">
+                        Order Now <i
+                            class="fa-solid fa-chevron-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 6 -->
+                <div
+                    class="glass-panel glass-panel-hover p-6 rounded-2xl flex flex-col justify-between border-white/5 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-4 w-20 h-20 bg-red-500/5 rounded-full blur-xl group-hover:bg-red-500/10 transition-colors">
+                    </div>
+                    <div>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-400 mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-bug-slash text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 font-heading">Bug Fixing</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Fix and patch complex issues in HTML, CSS, JavaScript, PHP, backend code, databases, and
+                            responsiveness.
+                        </p>
+                    </div>
+                    <a href="#contact"
+                        class="text-indigo-400 hover:text-indigo-300 font-semibold text-xs mt-6 flex items-center gap-1.5 group/link">
+                        Order Now <i
+                            class="fa-solid fa-chevron-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 7 -->
+                <div
+                    class="glass-panel glass-panel-hover p-6 rounded-2xl flex flex-col justify-between border-white/5 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-4 w-20 h-20 bg-emerald-500/5 rounded-full blur-xl group-hover:bg-emerald-500/10 transition-colors">
+                    </div>
+                    <div>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-link text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 font-heading">API Integration</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Payment gateways, authentication, Google APIs, map databases, and custom third-party
+                            integrations.
+                        </p>
+                    </div>
+                    <a href="#contact"
+                        class="text-indigo-400 hover:text-indigo-300 font-semibold text-xs mt-6 flex items-center gap-1.5 group/link">
+                        Order Now <i
+                            class="fa-solid fa-chevron-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Service 8 -->
+                <div
+                    class="glass-panel glass-panel-hover p-6 rounded-2xl flex flex-col justify-between border-white/5 relative overflow-hidden group">
+                    <div
+                        class="absolute -right-4 -top-4 w-20 h-20 bg-cyan-500/5 rounded-full blur-xl group-hover:bg-cyan-500/10 transition-colors">
+                    </div>
+                    <div>
+                        <div
+                            class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-brain text-lg"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-3 font-heading">AI Integration</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Integrate ChatGPT, Gemini, AI chatbots, OCR scanning systems, and automation pipelines
+                            directly.
+                        </p>
+                    </div>
+                    <a href="#contact"
+                        class="text-indigo-400 hover:text-indigo-300 font-semibold text-xs mt-6 flex items-center gap-1.5 group/link">
+                        Order Now <i
+                            class="fa-solid fa-chevron-right text-[10px] group-hover/link:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+       FEATURED PROJECTS SECTION
+       ========================================== -->
+        <section id="projects" class="py-20 border-b border-white/5 scroll-mt-20" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-indigo-400 uppercase mb-2">My Work</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Featured Projects</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project 1 -->
+                <div
+                    class="glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col justify-between border-white/5 group">
+                    <div>
+                        <!-- Visually Rich SVG Placeholder Mockup instead of static PNG -->
+                        <div class="project-visual-container bg-indigo-950/20">
+                            <div class="project-visual-bg"></div>
+                            <div class="project-visual-glow"></div>
+                            <svg width="220" height="140" viewBox="0 0 220 140" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" class="relative z-10 filter drop-shadow-2xl">
+                                <!-- Browser frame -->
+                                <rect x="10" y="10" width="200" height="120" rx="8" fill="#1E293B" stroke="#475569"
+                                    stroke-width="1.5" />
+                                <!-- Toolbar -->
+                                <line x1="10" y1="28" x2="210" y2="28" stroke="#334155" stroke-width="1.5" />
+                                <circle cx="20" cy="19" r="3" fill="#EF4444" />
+                                <circle cx="30" cy="19" r="3" fill="#F59E0B" />
+                                <circle cx="40" cy="19" r="3" fill="#10B981" />
+                                <!-- Content shapes -->
+                                <rect x="22" y="38" width="50" height="30" rx="4" fill="#3B82F6" fill-opacity="0.2" />
+                                <rect x="80" y="38" width="118" height="8" rx="2" fill="#475569" />
+                                <rect x="80" y="52" width="80" height="6" rx="2" fill="#334155" />
+                                <!-- Sidebar -->
+                                <rect x="22" y="76" width="35" height="44" rx="4" fill="#475569" fill-opacity="0.1" />
+                                <line x1="28" y1="84" x2="48" y2="84" stroke="#475569" stroke-width="2" />
+                                <line x1="28" y1="94" x2="44" y2="94" stroke="#475569" stroke-width="2" />
+                                <line x1="28" y1="104" x2="48" y2="104" stroke="#475569" stroke-width="2" />
+                                <!-- Main Grid -->
+                                <rect x="65" y="76" width="60" height="44" rx="4" fill="#8B5CF6" fill-opacity="0.15" />
+                                <circle cx="95" cy="98" r="12" fill="#8B5CF6" fill-opacity="0.3" />
+                                <rect x="133" y="76" width="65" height="44" rx="4" fill="#10B981" fill-opacity="0.15" />
+                            </svg>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400">PHP</span>
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400">MySQL</span>
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">JavaScript</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 font-heading">School Management System</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                                A robust, multi-tenant administrative system linking students, parents, and school
+                                faculties on a unified dashboard.
+                            </p>
+
+                            <ul class="text-[11px] text-gray-500 space-y-1">
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Student Portal &
+                                    Admin Dashboard</li>
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Attendance & Exam
+                                    Report Card</li>
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Tuition Fee
+                                    Management System</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-6 pt-0 flex gap-4 mt-4">
+                        <a href="#contact"
+                            class="flex-1 py-2 px-4 rounded-xl text-center text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
+                            <i class="fa-solid fa-eye text-[10px] mr-1.5"></i> Live Demo
+                        </a>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                            class="flex-1 py-2 px-4 rounded-xl text-center text-xs font-semibold text-gray-300 border border-white/10 hover:bg-white/5 transition-colors">
+                            <i class="fa-solid fa-code text-[10px] mr-1.5"></i> Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div
+                    class="glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col justify-between border-white/5 group">
+                    <div>
+                        <!-- Visually Rich SVG Placeholder Mockup -->
+                        <div class="project-visual-container bg-purple-950/20">
+                            <div class="project-visual-bg"></div>
+                            <div class="project-visual-glow"
+                                style="background: radial-gradient(circle, rgba(168, 85, 247, 0.25) 0%, transparent 70%);">
+                            </div>
+                            <svg width="220" height="140" viewBox="0 0 220 140" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" class="relative z-10 filter drop-shadow-2xl">
+                                <!-- Browser frame -->
+                                <rect x="10" y="10" width="200" height="120" rx="8" fill="#1E293B" stroke="#475569"
+                                    stroke-width="1.5" />
+                                <!-- Toolbar -->
+                                <line x1="10" y1="28" x2="210" y2="28" stroke="#334155" stroke-width="1.5" />
+                                <circle cx="20" cy="19" r="3" fill="#EF4444" />
+                                <circle cx="30" cy="19" r="3" fill="#F59E0B" />
+                                <circle cx="40" cy="19" r="3" fill="#10B981" />
+                                <!-- AI scanning visual elements -->
+                                <rect x="25" y="40" width="80" height="80" rx="6" fill="#475569" fill-opacity="0.2"
+                                    stroke="#6366F1" stroke-dasharray="3 3" />
+                                <!-- Text elements -->
+                                <rect x="115" y="44" width="80" height="8" rx="2" fill="#8B5CF6" />
+                                <rect x="115" y="60" width="60" height="6" rx="2" fill="#3B82F6" />
+                                <rect x="115" y="74" width="70" height="6" rx="2" fill="#334155" />
+                                <rect x="115" y="88" width="50" height="6" rx="2" fill="#334155" />
+
+                                <!-- Laser scan line -->
+                                <line x1="20" y1="70" x2="110" y2="70" stroke="#10B981" stroke-width="2"
+                                    class="animate-pulse" />
+
+                                <!-- Confidence Score node -->
+                                <rect x="115" y="102" width="45" height="16" rx="4" fill="#10B981" fill-opacity="0.2" />
+                                <circle cx="125" cy="110" r="3" fill="#10B981" />
+                                <rect x="133" y="107" width="20" height="6" rx="1" fill="#10B981" />
+                            </svg>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400">Python</span>
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400">React</span>
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">Gemini
+                                    API</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 font-heading">OCR Invoice AI System</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                                An intelligent document extraction application utilizing AI models to read, parse, and
+                                structure invoice images.
+                            </p>
+
+                            <ul class="text-[11px] text-gray-500 space-y-1">
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Automated Invoice PDF
+                                    Upload & Processing</li>
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Optical Character
+                                    Recognition (OCR) Engine</li>
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> LLM-Driven Data Field
+                                    Structuring</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-6 pt-0 flex gap-4 mt-4">
+                        <a href="#contact"
+                            class="flex-1 py-2 px-4 rounded-xl text-center text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
+                            <i class="fa-solid fa-eye text-[10px] mr-1.5"></i> Live Demo
+                        </a>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                            class="flex-1 py-2 px-4 rounded-xl text-center text-xs font-semibold text-gray-300 border border-white/10 hover:bg-white/5 transition-colors">
+                            <i class="fa-solid fa-code text-[10px] mr-1.5"></i> Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div
+                    class="glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col justify-between border-white/5 group">
+                    <div>
+                        <!-- Visually Rich SVG Placeholder Mockup -->
+                        <div class="project-visual-container bg-emerald-950/20">
+                            <div class="project-visual-bg"></div>
+                            <div class="project-visual-glow"
+                                style="background: radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%);">
+                            </div>
+                            <svg width="220" height="140" viewBox="0 0 220 140" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" class="relative z-10 filter drop-shadow-2xl">
+                                <!-- Browser frame -->
+                                <rect x="10" y="10" width="200" height="120" rx="8" fill="#1E293B" stroke="#475569"
+                                    stroke-width="1.5" />
+                                <!-- Toolbar -->
+                                <line x1="10" y1="28" x2="210" y2="28" stroke="#334155" stroke-width="1.5" />
+                                <circle cx="20" cy="19" r="3" fill="#EF4444" />
+                                <circle cx="30" cy="19" r="3" fill="#F59E0B" />
+                                <circle cx="40" cy="19" r="3" fill="#10B981" />
+                                <!-- Laboratory visual analytics -->
+                                <circle cx="60" cy="75" r="30" stroke="#10B981" stroke-width="4" stroke-dasharray="150"
+                                    fill="none" />
+                                <circle cx="60" cy="75" r="30" stroke="#334155" stroke-width="4" fill="none" />
+                                <circle cx="60" cy="75" r="8" fill="#10B981" />
+
+                                <!-- Side chart lines -->
+                                <rect x="110" y="44" width="80" height="12" rx="3" fill="#475569" fill-opacity="0.2" />
+                                <rect x="118" y="49" width="30" height="3" rx="1" fill="#10B981" />
+
+                                <rect x="110" y="64" width="80" height="12" rx="3" fill="#475569" fill-opacity="0.2" />
+                                <rect x="118" y="69" width="45" height="3" rx="1" fill="#3B82F6" />
+
+                                <rect x="110" y="84" width="80" height="12" rx="3" fill="#475569" fill-opacity="0.2" />
+                                <rect x="118" y="89" width="60" height="3" rx="1" fill="#8B5CF6" />
+                            </svg>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400">PHP</span>
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400">MySQL</span>
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">Bootstrap</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 font-heading">Laboratory System</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                                A clinic/hospital management dashboard to register patients, log laboratory test
+                                reports, and track billing history.
+                            </p>
+
+                            <ul class="text-[11px] text-gray-500 space-y-1">
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Patient File
+                                    Directory & Intake Logs</li>
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Medical Lab Test PDF
+                                    Report Generator</li>
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Hospital Billing &
+                                    Invoice Tracker</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-6 pt-0 flex gap-4 mt-4">
+                        <a href="#contact"
+                            class="flex-1 py-2 px-4 rounded-xl text-center text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
+                            <i class="fa-solid fa-eye text-[10px] mr-1.5"></i> Live Demo
+                        </a>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                            class="flex-1 py-2 px-4 rounded-xl text-center text-xs font-semibold text-gray-300 border border-white/10 hover:bg-white/5 transition-colors">
+                            <i class="fa-solid fa-code text-[10px] mr-1.5"></i> Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div
+                    class="glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col justify-between border-white/5 group">
+                    <div>
+                        <!-- Visually Rich SVG Placeholder Mockup -->
+                        <div class="project-visual-container bg-blue-950/20">
+                            <div class="project-visual-bg"></div>
+                            <div class="project-visual-glow"
+                                style="background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, transparent 70%);">
+                            </div>
+                            <svg width="220" height="140" viewBox="0 0 220 140" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" class="relative z-10 filter drop-shadow-2xl">
+                                <!-- Browser frame -->
+                                <rect x="10" y="10" width="200" height="120" rx="8" fill="#1E293B" stroke="#475569"
+                                    stroke-width="1.5" />
+                                <!-- Toolbar -->
+                                <line x1="10" y1="28" x2="210" y2="28" stroke="#334155" stroke-width="1.5" />
+                                <circle cx="20" cy="19" r="3" fill="#EF4444" />
+                                <circle cx="30" cy="19" r="3" fill="#F59E0B" />
+                                <circle cx="40" cy="19" r="3" fill="#10B981" />
+                                <!-- GPS Map visual representation -->
+                                <rect x="20" y="38" width="100" height="82" rx="4" fill="#334155" fill-opacity="0.3" />
+                                <path d="M30 110 L50 80 L75 95 L110 50" stroke="#3B82F6" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <circle cx="110" cy="50" r="5" fill="#EF4444" stroke="#FFFFFF" stroke-width="1.5" />
+
+                                <!-- Ride details -->
+                                <rect x="130" y="38" width="68" height="16" rx="4" fill="#3B82F6" fill-opacity="0.2" />
+                                <rect x="138" y="44" width="40" height="4" rx="1" fill="#3B82F6" />
+
+                                <rect x="130" y="60" width="68" height="16" rx="4" fill="#10B981" fill-opacity="0.2" />
+                                <rect x="138" y="66" width="30" height="4" rx="1" fill="#10B981" />
+
+                                <rect x="130" y="82" width="68" height="38" rx="4" fill="#475569" fill-opacity="0.2" />
+                                <line x1="138" y1="92" x2="160" y2="92" stroke="#475569" stroke-width="2" />
+                                <line x1="138" y1="102" x2="150" y2="102" stroke="#475569" stroke-width="2" />
+                            </svg>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400">Node.js</span>
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400">Express</span>
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">MongoDB</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 font-heading">Cycle Rental System</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                                A micro-mobility platform dashboard supporting electrical cycle booking, real-time
+                                rentals, and location-based pricing logic.
+                            </p>
+
+                            <ul class="text-[11px] text-gray-500 space-y-1">
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> GPS Ride & Rental
+                                    Status Tracking</li>
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Custom Booking &
+                                    Checkout Gateway</li>
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Fleet Performance
+                                    Admin Analytics</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-6 pt-0 flex gap-4 mt-4">
+                        <a href="#contact"
+                            class="flex-1 py-2 px-4 rounded-xl text-center text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
+                            <i class="fa-solid fa-eye text-[10px] mr-1.5"></i> Live Demo
+                        </a>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                            class="flex-1 py-2 px-4 rounded-xl text-center text-xs font-semibold text-gray-300 border border-white/10 hover:bg-white/5 transition-colors">
+                            <i class="fa-solid fa-code text-[10px] mr-1.5"></i> Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div
+                    class="glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col justify-between border-white/5 group">
+                    <div>
+                        <!-- Visually Rich SVG Placeholder Mockup -->
+                        <div class="project-visual-container bg-pink-950/20">
+                            <div class="project-visual-bg"></div>
+                            <div class="project-visual-glow"
+                                style="background: radial-gradient(circle, rgba(236, 72, 153, 0.25) 0%, transparent 70%);">
+                            </div>
+                            <svg width="220" height="140" viewBox="0 0 220 140" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" class="relative z-10 filter drop-shadow-2xl">
+                                <!-- Browser frame -->
+                                <rect x="10" y="10" width="200" height="120" rx="8" fill="#1E293B" stroke="#475569"
+                                    stroke-width="1.5" />
+                                <!-- Toolbar -->
+                                <line x1="10" y1="28" x2="210" y2="28" stroke="#334155" stroke-width="1.5" />
+                                <circle cx="20" cy="19" r="3" fill="#EF4444" />
+                                <circle cx="30" cy="19" r="3" fill="#F59E0B" />
+                                <circle cx="40" cy="19" r="3" fill="#10B981" />
+                                <!-- Learning portal cards -->
+                                <rect x="22" y="38" width="80" height="34" rx="4" fill="#EC4899" fill-opacity="0.15" />
+                                <circle cx="38" cy="55" r="8" fill="#EC4899" fill-opacity="0.3" />
+                                <rect x="52" y="48" width="40" height="4" rx="1" fill="#475569" />
+                                <rect x="52" y="56" width="30" height="4" rx="1" fill="#334155" />
+
+                                <rect x="112" y="38" width="86" height="34" rx="4" fill="#3B82F6" fill-opacity="0.15" />
+                                <circle cx="128" cy="55" r="8" fill="#3B82F6" fill-opacity="0.3" />
+                                <rect x="142" y="48" width="45" height="4" rx="1" fill="#475569" />
+                                <rect x="142" y="56" width="35" height="4" rx="1" fill="#334155" />
+
+                                <!-- Bottom progress bar container -->
+                                <rect x="22" y="82" width="176" height="38" rx="4" fill="#334155" fill-opacity="0.2" />
+                                <rect x="32" y="92" width="110" height="6" rx="3" fill="#334155" />
+                                <rect x="32" y="92" width="80" height="6" rx="3" fill="#10B981" />
+                                <rect x="150" y="89" width="38" height="12" rx="3" fill="#10B981" fill-opacity="0.2" />
+                                <rect x="156" y="93" width="26" height="4" rx="1" fill="#10B981" />
+                            </svg>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400">React</span>
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400">Firebase</span>
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">Tailwind
+                                    CSS</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 font-heading">Student Tuition Website</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                                An interactive e-learning platform supporting student enrollment, lecture hosting,
+                                assignment drops, and testing modules.
+                            </p>
+
+                            <ul class="text-[11px] text-gray-500 space-y-1">
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Video Lecture
+                                    Streaming Portal</li>
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Interactive
+                                    Assignment & Grading System</li>
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Dynamic Progress
+                                    Analytics Tracking</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-6 pt-0 flex gap-4 mt-4">
+                        <a href="#contact"
+                            class="flex-1 py-2 px-4 rounded-xl text-center text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
+                            <i class="fa-solid fa-eye text-[10px] mr-1.5"></i> Live Demo
+                        </a>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                            class="flex-1 py-2 px-4 rounded-xl text-center text-xs font-semibold text-gray-300 border border-white/10 hover:bg-white/5 transition-colors">
+                            <i class="fa-solid fa-code text-[10px] mr-1.5"></i> Source Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div
+                    class="glass-panel glass-panel-hover rounded-2xl overflow-hidden flex flex-col justify-between border-white/5 group">
+                    <div>
+                        <!-- Visually Rich SVG Placeholder Mockup -->
+                        <div class="project-visual-container bg-amber-950/20">
+                            <div class="project-visual-bg"></div>
+                            <div class="project-visual-glow"
+                                style="background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);">
+                            </div>
+                            <svg width="220" height="140" viewBox="0 0 220 140" fill="none"
+                                xmlns="http://www.w3.org/2000/svg" class="relative z-10 filter drop-shadow-2xl">
+                                <!-- Browser frame -->
+                                <rect x="10" y="10" width="200" height="120" rx="8" fill="#1E293B" stroke="#475569"
+                                    stroke-width="1.5" />
+                                <!-- Toolbar -->
+                                <line x1="10" y1="28" x2="210" y2="28" stroke="#334155" stroke-width="1.5" />
+                                <circle cx="20" cy="19" r="3" fill="#EF4444" />
+                                <circle cx="30" cy="19" r="3" fill="#F59E0B" />
+                                <circle cx="40" cy="19" r="3" fill="#10B981" />
+                                <!-- Modern SaaS Landing design shapes -->
+                                <rect x="25" y="38" width="170" height="25" rx="4" fill="#334155" fill-opacity="0.3" />
+                                <rect x="35" y="44" width="70" height="6" rx="2" fill="#F59E0B" />
+                                <rect x="35" y="52" width="110" height="4" rx="1" fill="#475569" />
+
+                                <rect x="25" y="70" width="50" height="50" rx="4" fill="#8B5CF6" fill-opacity="0.15" />
+                                <rect x="32" y="100" width="36" height="4" rx="1" fill="#8B5CF6" />
+
+                                <rect x="85" y="70" width="50" height="50" rx="4" fill="#3B82F6" fill-opacity="0.15" />
+                                <rect x="92" y="100" width="36" height="4" rx="1" fill="#3B82F6" />
+
+                                <rect x="145" y="70" width="50" height="50" rx="4" fill="#10B981" fill-opacity="0.15" />
+                                <rect x="152" y="100" width="36" height="4" rx="1" fill="#10B981" />
+                            </svg>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-4">
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400">HTML5</span>
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400">Tailwind
+                                    CSS</span>
+                                <span
+                                    class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">GSAP</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white mb-2 font-heading">Business Landing Page</h3>
+                            <p class="text-gray-400 text-xs leading-relaxed mb-4">
+                                A conversion-focused SaaS landing page built with micro-interactions, responsive grids,
+                                and layout animations.
+                            </p>
+
+                            <ul class="text-[11px] text-gray-500 space-y-1">
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Ultra-Fast Loading
+                                    Speeds & Responsive</li>
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Custom
+                                    Micro-Interactions & GSAP Reveals</li>
+                                <li><i class="fa-solid fa-caret-right text-indigo-500 mr-1.5"></i> Optimized Call to
+                                    Actions (CTAs)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="p-6 pt-0 flex gap-4 mt-4">
+                        <a href="#contact"
+                            class="flex-1 py-2 px-4 rounded-xl text-center text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
+                            <i class="fa-solid fa-eye text-[10px] mr-1.5"></i> Live Demo
+                        </a>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                            class="flex-1 py-2 px-4 rounded-xl text-center text-xs font-semibold text-gray-300 border border-white/10 hover:bg-white/5 transition-colors">
+                            <i class="fa-solid fa-code text-[10px] mr-1.5"></i> Source Code
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+       TECH STACK SECTION
+       ========================================== -->
+        <section id="tech" class="py-20 border-b border-white/5 scroll-mt-20" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-indigo-400 uppercase mb-2">My Toolkit</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Technology Stack</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+
+                <!-- Tech Badge 1: HTML5 -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i
+                        class="fa-brands fa-html5 text-orange-500 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">HTML5</span>
+                </div>
+
+                <!-- Tech Badge 2: CSS3 -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i
+                        class="fa-brands fa-css3-alt text-blue-500 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">CSS3</span>
+                </div>
+
+                <!-- Tech Badge 3: JavaScript -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i class="fa-brands fa-js text-yellow-500 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">JavaScript</span>
+                </div>
+
+                <!-- Tech Badge 4: React -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i class="fa-brands fa-react text-cyan-400 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">React</span>
+                </div>
+
+                <!-- Tech Badge 5: NodeJS -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i
+                        class="fa-brands fa-node-js text-green-500 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">Node.js</span>
+                </div>
+
+                <!-- Tech Badge 6: ExpressJS -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <div
+                        class="w-8 h-8 flex items-center justify-center text-gray-400 font-bold font-heading text-lg group-hover:scale-110 transition-transform select-none">
+                        ex</div>
+                    <span class="text-xs font-semibold text-gray-300">Express.js</span>
+                </div>
+
+                <!-- Tech Badge 7: PHP -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i class="fa-brands fa-php text-indigo-400 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">PHP</span>
+                </div>
+
+                <!-- Tech Badge 8: Python -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i
+                        class="fa-brands fa-python text-blue-400 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">Python</span>
+                </div>
+
+                <!-- Tech Badge 9: MySQL -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i
+                        class="fa-solid fa-database text-cyan-500 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">MySQL</span>
+                </div>
+
+                <!-- Tech Badge 10: SQL -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i
+                        class="fa-solid fa-table text-indigo-500 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">SQL</span>
+                </div>
+
+                <!-- Tech Badge 11: Git -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i
+                        class="fa-brands fa-git-alt text-orange-600 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">Git</span>
+                </div>
+
+                <!-- Tech Badge 12: GitHub -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i class="fa-brands fa-github text-white text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">GitHub</span>
+                </div>
+
+                <!-- Tech Badge 13: Figma -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i class="fa-brands fa-figma text-pink-500 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">Figma</span>
+                </div>
+
+                <!-- Tech Badge 14: Tailwind CSS -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <div
+                        class="w-8 h-8 flex items-center justify-center text-cyan-400 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wind"></i></div>
+                    <span class="text-xs font-semibold text-gray-300">Tailwind CSS</span>
+                </div>
+
+                <!-- Tech Badge 15: Bootstrap -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i
+                        class="fa-brands fa-bootstrap text-purple-600 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">Bootstrap</span>
+                </div>
+
+                <!-- Tech Badge 16: REST APIs -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <i
+                        class="fa-solid fa-cloud-arrow-up text-blue-400 text-3xl group-hover:scale-110 transition-transform"></i>
+                    <span class="text-xs font-semibold text-gray-300">REST APIs</span>
+                </div>
+
+                <!-- Tech Badge 17: Firebase -->
+                <div
+                    class="glass-panel hover:bg-white/5 p-4 rounded-xl border-white/5 flex flex-col items-center justify-center gap-2 group transition-all duration-300">
+                    <div
+                        class="w-8 h-8 flex items-center justify-center text-amber-500 text-2xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-fire"></i></div>
+                    <span class="text-xs font-semibold text-gray-300">Firebase</span>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+       WHY CHOOSE ME SECTION
+       ========================================== -->
+        <section id="why-me" class="py-20 border-b border-white/5 scroll-mt-20" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-indigo-400 uppercase mb-2">Value Proposition</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Why Choose Me</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Timeline layout for choice highlights -->
+            <div class="relative max-w-4xl mx-auto flex flex-col gap-6">
+
+                <div
+                    class="flex flex-col md:flex-row gap-6 items-start glass-panel p-6 rounded-2xl border-white/5 hover:border-indigo-500/20 transition-all">
+                    <div
+                        class="w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 flex-shrink-0">
+                        <i class="fa-solid fa-crop-simple text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading">Pixel Perfect Design</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Every detail is aligned meticulously. Standard spacing, readable typography, and cohesive
+                            component alignments ensure a premium look that translates Figma blueprints directly to
+                            functional responsive layouts.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-6 items-start glass-panel p-6 rounded-2xl border-white/5 hover:border-purple-500/20 transition-all">
+                    <div
+                        class="w-12 h-12 rounded-full bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 flex-shrink-0">
+                        <i class="fa-solid fa-magnifying-glass-chart text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading">SEO Friendly Structure</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Using structured semantic tags, optimized metadata attributes, fast-loading clean code
+                            formatting, and correct head tagging setups helps search engine indexing robots index pages
+                            rapidly and increase rank standings.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-6 items-start glass-panel p-6 rounded-2xl border-white/5 hover:border-indigo-500/20 transition-all">
+                    <div
+                        class="w-12 h-12 rounded-full bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
+                        <i class="fa-solid fa-mobile-screen-button text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading">Mobile Responsive Layouts</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Crafting media rules to render fluid designs on any hardware viewport dimension. Grids
+                            resize instantly on smartphones, tablets, laptops, and ultra-wide monitor screens alike.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-6 items-start glass-panel p-6 rounded-2xl border-white/5 hover:border-emerald-500/20 transition-all">
+                    <div
+                        class="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 flex-shrink-0">
+                        <i class="fa-solid fa-gauge-high text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading">Fast Loading Speed Performance</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Writing optimized files, reducing heavy media sizes, loading critical elements dynamically,
+                            and avoiding heavy frameworks so pages score maximum performance ratings in PageSpeed tests.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-6 items-start glass-panel p-6 rounded-2xl border-white/5 hover:border-blue-500/20 transition-all">
+                    <div
+                        class="w-12 h-12 rounded-full bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 flex-shrink-0">
+                        <i class="fa-solid fa-terminal text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading">Clean, Well-Commented Source Code
+                        </h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Formatting files cleanly with modular templates and comments, making sections easily
+                            customizable so developers or the client can replace text details or parameters in the
+                            future.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-6 items-start glass-panel p-6 rounded-2xl border-white/5 hover:border-indigo-500/20 transition-all">
+                    <div
+                        class="w-12 h-12 rounded-full bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400 flex-shrink-0">
+                        <i class="fa-solid fa-comments text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading">Professional Communication</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            Clear updates throughout the development pipeline. I translate complicated tech definitions
+                            into friendly discussions to align directly with commercial objectives.
+                        </p>
+                    </div>
+                </div>
+
+                <div
+                    class="flex flex-col md:flex-row gap-6 items-start glass-panel p-6 rounded-2xl border-white/5 hover:border-purple-500/20 transition-all">
+                    <div
+                        class="w-12 h-12 rounded-full bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 flex-shrink-0">
+                        <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 font-heading">Unlimited Revisions Offer</h3>
+                        <p class="text-gray-400 text-xs leading-relaxed">
+                            I align work with your expectations. Revisions remain open until the code matches your exact
+                            design goals, ensuring total client satisfaction.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+       WORK PROCESS SECTION
+       ========================================== -->
+        <section id="process" class="py-20 border-b border-white/5 scroll-mt-20" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-indigo-400 uppercase mb-2">My Method</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Work Process</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Horizontal Animated Timeline Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-8 relative">
+
+                <!-- Step 1 -->
+                <div
+                    class="glass-panel p-6 rounded-2xl border-white/5 text-center relative flex flex-col items-center justify-start group">
+                    <div
+                        class="w-10 h-10 rounded-full bg-blue-500/10 border border-blue-500/30 flex items-center justify-center font-bold text-blue-400 mb-4 z-10 group-hover:scale-110 transition-transform">
+                        1
+                    </div>
+                    <h3 class="text-sm font-bold text-white mb-2 font-heading">Requirement Discussion</h3>
+                    <p class="text-gray-500 text-[11px] leading-relaxed">
+                        Defining features, objectives, and Fiverr gig scopes.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div
+                    class="glass-panel p-6 rounded-2xl border-white/5 text-center relative flex flex-col items-center justify-start group">
+                    <div
+                        class="w-10 h-10 rounded-full bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center font-bold text-indigo-400 mb-4 z-10 group-hover:scale-110 transition-transform">
+                        2
+                    </div>
+                    <h3 class="text-sm font-bold text-white mb-2 font-heading">Project Planning</h3>
+                    <p class="text-gray-500 text-[11px] leading-relaxed">
+                        Structuring site maps, wireframes, and technology frameworks.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div
+                    class="glass-panel p-6 rounded-2xl border-white/5 text-center relative flex flex-col items-center justify-start group">
+                    <div
+                        class="w-10 h-10 rounded-full bg-purple-500/10 border border-purple-500/30 flex items-center justify-center font-bold text-purple-400 mb-4 z-10 group-hover:scale-110 transition-transform">
+                        3
+                    </div>
+                    <h3 class="text-sm font-bold text-white mb-2 font-heading">UI Design</h3>
+                    <p class="text-gray-500 text-[11px] leading-relaxed">
+                        Crafting premium interactive Figma layouts.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div
+                    class="glass-panel p-6 rounded-2xl border-white/5 text-center relative flex flex-col items-center justify-start group">
+                    <div
+                        class="w-10 h-10 rounded-full bg-pink-500/10 border border-pink-500/30 flex items-center justify-center font-bold text-pink-400 mb-4 z-10 group-hover:scale-110 transition-transform">
+                        4
+                    </div>
+                    <h3 class="text-sm font-bold text-white mb-2 font-heading">Development</h3>
+                    <p class="text-gray-500 text-[11px] leading-relaxed">
+                        Writing high-performance clean responsive source code.
+                    </p>
+                </div>
+
+                <!-- Step 5 -->
+                <div
+                    class="glass-panel p-6 rounded-2xl border-white/5 text-center relative flex flex-col items-center justify-start group">
+                    <div
+                        class="w-10 h-10 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center font-bold text-red-400 mb-4 z-10 group-hover:scale-110 transition-transform">
+                        5
+                    </div>
+                    <h3 class="text-sm font-bold text-white mb-2 font-heading">Rigorous Testing</h3>
+                    <p class="text-gray-500 text-[11px] leading-relaxed">
+                        Checking mobile responsiveness, browser bugs, and SEO tags.
+                    </p>
+                </div>
+
+                <!-- Step 6 -->
+                <div
+                    class="glass-panel p-6 rounded-2xl border-white/5 text-center relative flex flex-col items-center justify-start group">
+                    <div
+                        class="w-10 h-10 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center font-bold text-emerald-400 mb-4 z-10 group-hover:scale-110 transition-transform">
+                        6
+                    </div>
+                    <h3 class="text-sm font-bold text-white mb-2 font-heading">On-Time Delivery</h3>
+                    <p class="text-gray-500 text-[11px] leading-relaxed">
+                        Transferring code files, hosting deployments, and supporting client setups.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+       TESTIMONIALS SECTION
+       ========================================== -->
+        <section id="testimonials" class="py-20 border-b border-white/5 scroll-mt-20" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-indigo-400 uppercase mb-2">Social Proof</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Client Testimonials</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Testimonial 1 -->
+                <div
+                    class="glass-panel p-6 rounded-2xl border-white/5 flex flex-col justify-between relative hover:border-indigo-500/20 transition-all duration-300">
+                    <div>
+                        <!-- Gold Stars -->
+                        <div class="flex gap-1 text-amber-400 text-xs mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 text-xs italic leading-relaxed mb-6">
+                            "Krishna built a custom portal for our training institution. The layout has a sleek dark
+                            SaaS look and works fast on smartphones. Communication was professional and delivery was
+                            early!"
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-500 to-indigo-500 flex items-center justify-center text-white font-bold font-heading text-sm">
+                            AM
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">Alex Morgan</h4>
+                            <span class="text-[10px] text-gray-500 uppercase tracking-wide">SaaS Founder</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div
+                    class="glass-panel p-6 rounded-2xl border-white/5 flex flex-col justify-between relative hover:border-purple-500/20 transition-all duration-300">
+                    <div>
+                        <!-- Gold Stars -->
+                        <div class="flex gap-1 text-amber-400 text-xs mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 text-xs italic leading-relaxed mb-6">
+                            "Krishna optimized our clinic's site, achieving an A+ on PageSpeed performance results. We
+                            booked him for an invoice AI layout and he delivered flawless responsive forms."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center text-white font-bold font-heading text-sm">
+                            SR
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">Sarah Reynolds</h4>
+                            <span class="text-[10px] text-gray-500 uppercase tracking-wide">Medical Director</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div
+                    class="glass-panel p-6 rounded-2xl border-white/5 flex flex-col justify-between relative hover:border-indigo-500/20 transition-all duration-300">
+                    <div>
+                        <!-- Gold Stars -->
+                        <div class="flex gap-1 text-amber-400 text-xs mb-4">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 text-xs italic leading-relaxed mb-6">
+                            "Krishna redesigned our local business portfolio. It is clean, responsive, and has gotten us
+                            new leads within two weeks. Excellent Figma conversion and code comments."
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-blue-600 flex items-center justify-center text-white font-bold font-heading text-sm">
+                            DK
+                        </div>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">David K.</h4>
+                            <span class="text-[10px] text-gray-500 uppercase tracking-wide">Business Owner</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+       STATISTICS SECTION
+       ========================================== -->
+        <section id="statistics" class="py-20 border-b border-white/5 scroll-mt-20">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+
+                <!-- Counter 1 -->
+                <div class="text-center">
+                    <div class="stat-counter text-4xl sm:text-5xl font-extrabold font-heading text-indigo-400 glow-text mb-2"
+                        data-target="50" data-suffix="+">
+                        0
+                    </div>
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Projects Completed</span>
+                </div>
+
+                <!-- Counter 2 -->
+                <div class="text-center">
+                    <div class="stat-counter text-4xl sm:text-5xl font-extrabold font-heading text-blue-400 glow-text mb-2"
+                        data-target="40" data-suffix="+">
+                        0
+                    </div>
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Happy Clients</span>
+                </div>
+
+                <!-- Counter 3 -->
+                <div class="text-center">
+                    <div class="stat-counter text-4xl sm:text-5xl font-extrabold font-heading text-purple-400 glow-text mb-2"
+                        data-target="5" data-suffix="+">
+                        0
+                    </div>
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Years Experience</span>
+                </div>
+
+                <!-- Counter 4 -->
+                <div class="text-center">
+                    <div class="stat-counter text-4xl sm:text-5xl font-extrabold font-heading text-pink-400 glow-text mb-2"
+                        data-target="17" data-suffix="">
+                        0
+                    </div>
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Technologies
+                        Mastered</span>
+                </div>
+
+                <!-- Counter 5 -->
+                <div class="text-center col-span-2 md:col-span-1">
+                    <div class="stat-counter text-4xl sm:text-5xl font-extrabold font-heading text-emerald-400 glow-text mb-2"
+                        data-target="100" data-suffix="%">
+                        0
+                    </div>
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Satisfaction Rate</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+       FAQ SECTION
+       ========================================== -->
+        <section id="faqs" class="py-20 border-b border-white/5 scroll-mt-20" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-indigo-400 uppercase mb-2">Questions</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Frequently Asked Questions</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="max-w-3xl mx-auto flex flex-col gap-4">
+
+                <!-- FAQ item 1 -->
+                <div class="glass-panel rounded-2xl border-white/5 overflow-hidden">
+                    <button
+                        class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none"
+                        aria-expanded="false" aria-controls="faq-ans-1">
+                        <span class="text-sm font-semibold text-white font-heading">What files or requirements do you
+                            need to start my website project?</span>
+                        <i
+                            class="fa-solid fa-chevron-down text-xs text-gray-500 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-ans-1" class="faq-content">
+                        <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed">
+                            To begin, I will need brief details on your business goals, branding guidelines (logos,
+                            color palettes), site contents (copy texts, images), and examples of websites you like. If
+                            you have Figma layouts ready, that's perfect!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ item 2 -->
+                <div class="glass-panel rounded-2xl border-white/5 overflow-hidden">
+                    <button
+                        class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none"
+                        aria-expanded="false" aria-controls="faq-ans-2">
+                        <span class="text-sm font-semibold text-white font-heading">Will the website look professional
+                            and run fast on smartphones?</span>
+                        <i
+                            class="fa-solid fa-chevron-down text-xs text-gray-500 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-ans-2" class="faq-content">
+                        <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed">
+                            Yes, absolutely. I build mobile-responsive designs using Tailwind CSS flex/grid mechanics. I
+                            optimize code files and heavy media sizes to score high performance scores on Google
+                            PageSpeed.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ item 3 -->
+                <div class="glass-panel rounded-2xl border-white/5 overflow-hidden">
+                    <button
+                        class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none"
+                        aria-expanded="false" aria-controls="faq-ans-3">
+                        <span class="text-sm font-semibold text-white font-heading">Do you support website integrations
+                            like databases, checkout gateways, or AI API calls?</span>
+                        <i
+                            class="fa-solid fa-chevron-down text-xs text-gray-500 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-ans-3" class="faq-content">
+                        <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed">
+                            Yes. I integrate MySQL, SQL databases, Firebase, Stripe/PayPal checkout systems, Google
+                            maps, third-party authentications, and AI tools like ChatGPT or OCR text extraction systems.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ item 4 -->
+                <div class="glass-panel rounded-2xl border-white/5 overflow-hidden">
+                    <button
+                        class="faq-trigger w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none"
+                        aria-expanded="false" aria-controls="faq-ans-4">
+                        <span class="text-sm font-semibold text-white font-heading">What is your project revision
+                            structure if I want to tweak the layout?</span>
+                        <i
+                            class="fa-solid fa-chevron-down text-xs text-gray-500 faq-icon transition-transform duration-300"></i>
+                    </button>
+                    <div id="faq-ans-4" class="faq-content">
+                        <p class="px-6 pb-5 text-gray-400 text-xs leading-relaxed">
+                            I provide unlimited revisions on my premium Fiverr gigs. I write modular clean templates,
+                            meaning I can tweak texts, styles, images, and visual parameters without rewriting massive
+                            portions of code.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+       CONTACT SECTION
+       ========================================== -->
+        <section id="contact" class="py-20 border-b border-white/5 scroll-mt-20" data-aos="fade-up">
+            <div class="text-center mb-16">
+                <h2 class="text-xs font-bold tracking-widest text-indigo-400 uppercase mb-2">Let's Connect</h2>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">Get In Touch</p>
+                <div class="w-12 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12 max-w-5xl mx-auto">
+
+                <!-- Contact Links Column -->
+                <div class="flex-1 space-y-6">
+                    <h3 class="text-2xl font-bold font-heading text-white">Let's discuss your project!</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-8">
+                        Are you looking to build a high-performance web app, redesign an outdated platform, or integrate
+                        custom APIs? Choose a method to reach out. I reply quickly to Fiverr inquiries.
+                    </p>
+
+                    <!-- Contact Options Card Grid -->
+                    <div class="space-y-4">
+
+                        <!-- Fiverr Quick Link -->
+                        <a href="https://fiverr.com/" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center gap-4 p-4 rounded-2xl glass-panel border-white/5 hover:border-green-500/30 transition-all duration-300 group">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-green-500/10 border border-green-500/20 flex items-center justify-center text-green-400 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-bolt text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-semibold text-gray-400 uppercase">Hire on Fiverr</h4>
+                                <p class="text-sm font-bold text-white group-hover:text-green-400 transition-colors">
+                                    fiverr.com/krishna_vamsi</p>
+                            </div>
+                        </a>
+
+                        <!-- Email Quick Link -->
+                        <a href="mailto:vamsi@example.com"
+                            class="flex items-center gap-4 p-4 rounded-2xl glass-panel border-white/5 hover:border-blue-500/30 transition-all duration-300 group">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 group-hover:scale-105 transition-transform">
+                                <i class="fa-solid fa-envelope text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-semibold text-gray-400 uppercase">Email Me Directly</h4>
+                                <p class="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">
+                                    vamsi@example.com</p>
+                            </div>
+                        </a>
+
+                        <!-- WhatsApp Quick Link -->
+                        <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer"
+                            class="flex items-center gap-4 p-4 rounded-2xl glass-panel border-white/5 hover:border-emerald-500/30 transition-all duration-300 group">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 group-hover:scale-105 transition-transform">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-semibold text-gray-400 uppercase">WhatsApp Chat</h4>
+                                <p class="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">
+                                    +91 90000 00000</p>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Contact Form Card -->
+                <div class="flex-[1.3] glass-panel glowing-card p-8 rounded-2xl border-white/5">
+                    <form id="contactForm" class="space-y-6">
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Name -->
+                            <div>
+                                <label for="form-name"
+                                    class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Name</label>
+                                <input type="text" id="form-name" required
+                                    class="w-full px-4 py-3 rounded-xl custom-input text-sm text-white"
+                                    placeholder="John Doe">
+                            </div>
+                            <!-- Email -->
+                            <div>
+                                <label for="form-email"
+                                    class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Email
+                                    Address</label>
+                                <input type="email" id="form-email" required
+                                    class="w-full px-4 py-3 rounded-xl custom-input text-sm text-white"
+                                    placeholder="john@example.com">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Project Type -->
+                            <div>
+                                <label for="form-project-type"
+                                    class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Project
+                                    Type</label>
+                                <select id="form-project-type"
+                                    class="w-full px-4 py-3 rounded-xl custom-input text-sm text-gray-400 focus:text-white">
+                                    <option value="web-development">Web Development</option>
+                                    <option value="web-app">Web Application</option>
+                                    <option value="ui-ux">UI/UX Design</option>
+                                    <option value="ai-integration">AI Integration</option>
+                                    <option value="bug-fix">Bug Fixing / Updates</option>
+                                </select>
+                            </div>
+                            <!-- Budget -->
+                            <div>
+                                <label for="form-budget"
+                                    class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Project
+                                    Budget</label>
+                                <select id="form-budget"
+                                    class="w-full px-4 py-3 rounded-xl custom-input text-sm text-gray-400 focus:text-white">
+                                    <option value="less-500">Under $500</option>
+                                    <option value="500-1500">$500 - $1,500</option>
+                                    <option value="1500-3000">$1,500 - $3,000</option>
+                                    <option value="3000-plus">$3,000 +</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Message -->
+                        <div>
+                            <label for="form-message"
+                                class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Message</label>
+                            <textarea id="form-message" rows="4" required
+                                class="w-full px-4 py-3 rounded-xl custom-input text-sm text-white resize-none"
+                                placeholder="Describe your web goals or specifications..."></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit"
+                            class="w-full py-4 rounded-xl text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-indigo-500 to-purple-600 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 transition-all duration-300">
+                            Send Message
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+     FOOTER SECTION
+     ========================================== -->
+    <footer class="bg-gray-950/40 border-t border-white/5 py-12 mt-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+
+            <!-- Brand & Copy -->
+            <div class="text-center md:text-left">
+                <a href="#home" class="relative group flex items-center gap-2 justify-center md:justify-start mb-4">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-gradient-to-tr from-blue-500 to-purple-600 flex items-center justify-center">
+                        <span class="text-white font-bold font-heading text-sm">KV</span>
+                    </div>
+                    <span class="text-lg font-bold font-heading tracking-tight text-white">
+                        K Krishna Vamsi
+                    </span>
+                </a>
+                <p class="text-gray-500 text-xs">
+                    &copy; 2026 K Krishna Vamsi. All rights reserved. Built with pride.
+                </p>
+            </div>
+
+            <!-- Footer Social Icons Grid -->
+            <div class="flex items-center gap-4">
+                <!-- GitHub -->
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer"
+                    class="w-9 h-9 rounded-xl bg-gray-900 border border-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:border-white/10 transition-colors">
+                    <i class="fa-brands fa-github text-sm"></i>
+                </a>
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer"
+                    class="w-9 h-9 rounded-xl bg-gray-900 border border-white/5 flex items-center justify-center text-gray-400 hover:text-blue-400 hover:border-blue-500/20 transition-colors">
+                    <i class="fa-brands fa-linkedin-in text-sm"></i>
+                </a>
+                <!-- Fiverr -->
+                <a href="https://fiverr.com/" target="_blank" rel="noopener noreferrer"
+                    class="w-9 h-9 rounded-xl bg-gray-900 border border-white/5 flex items-center justify-center text-gray-400 hover:text-green-400 hover:border-green-500/20 transition-colors">
+                    <i class="fa-solid fa-bolt text-sm"></i>
+                </a>
+                <!-- Email -->
+                <a href="mailto:vamsi@example.com"
+                    class="w-9 h-9 rounded-xl bg-gray-900 border border-white/5 flex items-center justify-center text-gray-400 hover:text-red-400 hover:border-red-500/20 transition-colors">
+                    <i class="fa-solid fa-envelope text-sm"></i>
+                </a>
+                <!-- Phone -->
+                <a href="https://wa.me/910000000000" target="_blank" rel="noopener noreferrer"
+                    class="w-9 h-9 rounded-xl bg-gray-900 border border-white/5 flex items-center justify-center text-gray-400 hover:text-emerald-400 hover:border-emerald-500/20 transition-colors">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- ==========================================
+     FORM SUCCESS MODAL (TOAST)
+     ========================================== -->
+    <div id="formSuccessModal"
+        class="hidden fixed inset-0 z-50 items-center justify-center px-4 bg-dark/65 backdrop-blur-md transition-opacity">
+        <div class="glass-panel p-8 rounded-2xl max-w-sm w-full text-center border-white/10 flex flex-col items-center">
+            <div
+                class="w-12 h-12 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-4 animate-bounce">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2 font-heading">Message Sent!</h3>
+            <p class="text-gray-400 text-xs leading-relaxed mb-6">
+                Thank you for reaching out! I will review your requirements and get back to you shortly.
+            </p>
+            <button onclick="closeSuccessModal()"
+                class="w-full py-2.5 rounded-xl text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 transition-colors focus:outline-none">
+                Dismiss
+            </button>
+        </div>
+    </div>
+
+    <!-- CDN scripts -->
+    <!-- GSAP Animation Engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- AOS Scroll Revealer -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <!-- Particles Background -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+    <!-- Embedded App Script -->
+    <script>
+        /* ==========================================================================
+           K KRISHNA VAMSI - PORTFOLIO INTERACTION LOGIC (app.js)
+           ========================================================================== */
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // 1. LOADER SCREEN ANIMATION
+            const loader = document.getElementById('loader');
+            if (loader) {
+                window.addEventListener('load', () => {
+                    setTimeout(() => {
+                        loader.style.opacity = '0';
+                        setTimeout(() => {
+                            loader.style.display = 'none';
+                        }, 600);
+                    }, 800); // Small delay to feel the luxury loading effect
+                });
+
+                // Fallback if load event doesn't fire immediately
+                setTimeout(() => {
+                    loader.style.opacity = '0';
+                    setTimeout(() => {
+                        loader.style.display = 'none';
+                    }, 600);
+                }, 3000);
+            }
+
+            // 2. SCROLL PROGRESS BAR
+            const scrollProgress = document.getElementById('scroll-progress');
+            window.addEventListener('scroll', () => {
+                const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+                if (totalScroll > 0) {
+                    const percentage = (window.pageYOffset / totalScroll) * 100;
+                    scrollProgress.style.width = `${percentage}%`;
+                }
+            });
+
+            // 3. INTERACTIVE MOUSE CURSOR GLOW
+            const cursorGlow = document.querySelector('.cursor-glow');
+            if (cursorGlow) {
+                document.addEventListener('mousemove', (e) => {
+                    document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
+                    document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+                });
+            }
+
+            // 4. HERO SECTION TYPING ANIMATION
+            const typedTextSpan = document.querySelector(".typed-text");
+            const textArray = ["Web Development", "Web Application Development", "UI/UX Design", "AI Automation", "App Development"];
+            const typingDelay = 100;
+            const erasingDelay = 50;
+            const newTextDelay = 2000; // Delay between word changes
+            let textArrayIndex = 0;
+            let charIndex = 0;
+
+            function type() {
+                if (charIndex < textArray[textArrayIndex].length) {
+                    typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+                    charIndex++;
+                    setTimeout(type, typingDelay);
+                } else {
+                    setTimeout(erase, newTextDelay);
+                }
+            }
+
+            function erase() {
+                if (charIndex > 0) {
+                    typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+                    charIndex--;
+                    setTimeout(erase, erasingDelay);
+                } else {
+                    textArrayIndex = (textArrayIndex + 1) % textArray.length;
+                    setTimeout(type, typingDelay + 100);
+                }
+            }
+
+            if (typedTextSpan) {
+                setTimeout(type, newTextDelay);
+            }
+
+            // 5. ANIMATED STATISTICS COUNTERS
+            const counters = document.querySelectorAll('.stat-counter');
+            const counterSection = document.getElementById('statistics');
+
+            const animateCounters = () => {
+                counters.forEach(counter => {
+                    const target = parseInt(counter.getAttribute('data-target'), 10);
+                    const suffix = counter.getAttribute('data-suffix') || '';
+                    let count = 0;
+                    const speed = 100; // Total frames
+                    const increment = target / speed;
+
+                    const updateCount = () => {
+                        count += increment;
+                        if (count < target) {
+                            counter.textContent = Math.floor(count) + suffix;
+                            requestAnimationFrame(updateCount);
+                        } else {
+                            counter.textContent = target + suffix;
+                        }
+                    };
+
+                    updateCount();
+                });
+            };
+
+            if (counterSection && counters.length > 0) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animateCounters();
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                observer.observe(counterSection);
+            }
+
+            // 6. FAQ ACCORDION TRANSITIONS
+            const faqTriggers = document.querySelectorAll('.faq-trigger');
+
+            faqTriggers.forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const targetId = trigger.getAttribute('aria-controls');
+                    const content = document.getElementById(targetId);
+                    const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+
+                    // Close other FAQs
+                    faqTriggers.forEach(otherTrigger => {
+                        if (otherTrigger !== trigger) {
+                            otherTrigger.setAttribute('aria-expanded', 'false');
+                            const otherContent = document.getElementById(otherTrigger.getAttribute('aria-controls'));
+                            if (otherContent) {
+                                otherContent.style.maxHeight = '0px';
+                                otherContent.style.opacity = '0';
+                            }
+                        }
+                    });
+
+                    // Toggle current FAQ
+                    if (isExpanded) {
+                        trigger.setAttribute('aria-expanded', 'false');
+                        content.style.maxHeight = '0px';
+                        content.style.opacity = '0';
+                    } else {
+                        trigger.setAttribute('aria-expanded', 'true');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        content.style.opacity = '1';
+                    }
+                });
+            });
+
+            // 7. PARTICLES.JS INITIALIZATION
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-js', {
+                    "particles": {
+                        "number": {
+                            "value": 40,
+                            "density": {
+                                "enable": true,
+                                "value_area": 800
+                            }
+                        },
+                        "color": {
+                            "value": "#6366f1"
+                        },
+                        "shape": {
+                            "type": "circle",
+                            "stroke": {
+                                "width": 0,
+                                "color": "#000000"
+                            }
+                        },
+                        "opacity": {
+                            "value": 0.25,
+                            "random": true,
+                            "anim": {
+                                "enable": true,
+                                "speed": 1,
+                                "opacity_min": 0.1,
+                                "sync": false
+                            }
+                        },
+                        "size": {
+                            "value": 3,
+                            "random": true,
+                            "anim": {
+                                "enable": false,
+                                "speed": 4,
+                                "size_min": 0.3,
+                                "sync": false
+                            }
+                        },
+                        "line_linked": {
+                            "enable": true,
+                            "distance": 150,
+                            "color": "#6366f1",
+                            "opacity": 0.12,
+                            "width": 1
+                        },
+                        "move": {
+                            "enable": true,
+                            "speed": 1.2,
+                            "direction": "none",
+                            "random": true,
+                            "straight": false,
+                            "out_mode": "out",
+                            "bounce": false,
+                            "attract": {
+                                "enable": false,
+                                "rotateX": 600,
+                                "rotateY": 1200
+                            }
+                        }
+                    },
+                    "interactivity": {
+                        "detect_on": "canvas",
+                        "events": {
+                            "onhover": {
+                                "enable": true,
+                                "mode": "grab"
+                            },
+                            "onclick": {
+                                "enable": false
+                            },
+                            "resize": true
+                        },
+                        "modes": {
+                            "grab": {
+                                "distance": 140,
+                                "line_linked": {
+                                    "opacity": 0.3
+                                }
+                            }
+                        }
+                    },
+                    "retina_detect": true
+                });
+            }
+
+            // 8. CONTACT FORM SIMULATION & SUCCESS TOAST
+            const contactForm = document.getElementById('contactForm');
+            const formSuccessModal = document.getElementById('formSuccessModal');
+
+            if (contactForm) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    // Perform animation on submit button
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-circle-notch animate-spin mr-2"></i> Sending...';
+
+                    // Simulated delay for sending
+                    setTimeout(() => {
+                        // Reset form
+                        contactForm.reset();
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+
+                        // Show success modal
+                        if (formSuccessModal) {
+                            formSuccessModal.classList.remove('hidden');
+                            formSuccessModal.classList.add('flex');
+
+                            // Hide success modal after 4 seconds
+                            setTimeout(() => {
+                                closeSuccessModal();
+                            }, 4000);
+                        }
+                    }, 1500);
+                });
+            }
+
+            window.closeSuccessModal = () => {
+                if (formSuccessModal) {
+                    formSuccessModal.classList.add('hidden');
+                    formSuccessModal.classList.remove('flex');
+                }
+            };
+
+            // 9. STICKY NAVBAR TRANSPARENCY
+            const headerNavbar = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    headerNavbar.classList.add('border-b', 'border-white/10', 'bg-dark/80', 'backdrop-blur-md');
+                } else {
+                    headerNavbar.classList.remove('border-b', 'border-white/10', 'bg-dark/80', 'backdrop-blur-md');
+                }
+            });
+
+            // 10. AOS AND GSAP INITIALIZATION
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 1000,
+                    once: true,
+                    easing: 'ease-out-cubic'
+                });
+            }
+
+            if (typeof gsap !== 'undefined') {
+                // Elegant entrance animation for the hero section content
+                gsap.from('.hero-animate-title', {
+                    y: 30,
+                    opacity: 0,
+                    duration: 1,
+                    delay: 1.2,
+                    ease: 'power3.out'
+                });
+
+                gsap.from('.hero-animate-sub', {
+                    y: 20,
+                    opacity: 0,
+                    duration: 1,
+                    delay: 1.4,
+                    ease: 'power3.out'
+                });
+
+                gsap.from('.hero-animate-btns', {
+                    y: 20,
+                    opacity: 0,
+                    duration: 1,
+                    delay: 1.6,
+                    ease: 'power3.out'
+                });
+
+                gsap.from('.hero-animate-visual', {
+                    scale: 0.95,
+                    opacity: 0,
+                    duration: 1.2,
+                    delay: 1.8,
+                    ease: 'power3.out'
+                });
+
+                gsap.from('.hero-floating-badge', {
+                    y: 15,
+                    opacity: 0,
+                    duration: 1,
+                    delay: 2.1,
+                    stagger: 0.2,
+                    ease: 'power3.out'
+                });
+            }
+
+            // 11. MOBILE MENU TOGGLE
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const expanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+                    mobileMenuBtn.setAttribute('aria-expanded', !expanded);
+                    mobileMenu.classList.toggle('hidden');
+                    mobileMenu.classList.toggle('flex');
+                });
+
+                // Close menu when clicking nav link
+                const mobileLinks = mobileMenu.querySelectorAll('a');
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                        mobileMenu.classList.add('hidden');
+                        mobileMenu.classList.remove('flex');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
